@@ -1,7 +1,7 @@
 # Fortran compiler
 # FC = lf95
 # FC = ifort
-FC = /opt/rh/devtoolset-2/root/usr/bin/gfortran
+FC = gfortran
 
 # Suffix for machine
 # M = $(FC)
@@ -13,14 +13,14 @@ FOPTS = -g
 
 # C compiler
 # CC = gcc
-CC = /opt/rh/devtoolset-2/root/usr/bin/gcc
+CC = gcc
 
 # C compiler options
 COPTS = -g
 
 # Options for the compiler doing the linking
 # LDOPTS = -g --staticlink
-LDOPTS = -g -Bstatic
+LDOPTS = -g
 
 # Extension for object files
 O = o
@@ -28,7 +28,7 @@ O = o
 # Extension for executable files
 E =
 
-FAFTER = | hl
+FAFTER = | ./hl
 TAROPTS=
 ZIPOPTS=-q
 
