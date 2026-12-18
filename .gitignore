@@ -1,0 +1,29 @@
+# Compiler output
+*.o
+*.mod
+*.dSYM/
+
+# Programs built by Makefile and Makefile.to_simh_direct
+/ascii_to_simh
+/autocoder
+/hl
+/link
+/tapedump
+/test_macro_pass
+/to_e11
+/to_simh
+/to_simh_d
+/to_simh_direct
+/to_simh_f
+/tpdump
+*.exe
+
+# Release archives from "make tar" and "make zip"
+/autocoder_f90*.tgz
+/autocoder_f90*.zip
+
+# LaTeX intermediates (Autocoder_doc.pdf itself is tracked)
+*.aux
+*.dvi
+*.log
+*.out
