@@ -156,8 +156,13 @@ Autocoder_doc.dvi: Autocoder_doc.tex
 	latex Autocoder_doc
 
 clean:
-	rm -f *.$O *.mod autocoder link autocoder_f90.tgz autocoder_f90.zip \
-           *.aux *.dvi *.log, Autocoder_doc.out Autocoder_doc.*pdf
+	rm -f *.$O *.mod \
+           ascii_to_simh$E autocoder$E hl$E link$E tapedump$E \
+           test_macro_pass$E to_e11$E to_simh$E to_simh_d$E to_simh_direct$E \
+           to_simh_f$E tpdump$E \
+           autocoder_f90*.tgz autocoder_f90*.zip \
+           *.aux *.dvi *.log Autocoder_doc.out
+	rm -rf *.dSYM
 
 tar: Autocoder_doc.pdf
 	tar czfh autocoder_f90$(VER).tgz $(TAROPTS) $(SRCS) \
