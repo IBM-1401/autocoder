@@ -28,7 +28,7 @@ O = o
 # Extension for executable files
 E =
 
-FAFTER = | ./hl
+FAFTER = | ./hl$E
 TAROPTS=
 ZIPOPTS=-q
 
@@ -58,6 +58,9 @@ SRCS = autocoder.f90 bcd_to_ascii_m.f90 Bootstrap_m.f90 error_m.f90 flags.f90 \
 
 .f90.$O:
 	$(FC) -c $(FOPTS) $< 2>&1 $(FAFTER)
+
+# The rule above pipes every Fortran compile through ./hl, so build it first.
+$(patsubst %.f90,%.$O,$(wildcard *.f90)): | hl$E
 
 .c.$O.:
 	$(CC) -c $(COPTS) $< 2>&1
