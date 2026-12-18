@@ -31,7 +31,7 @@ int main ( int argc, char* argv[] )
   int next;                         /* Next element of b to search or print */
   int result;                       /* Zero = no red messages, else 1 */
   int right;                        /* Righthand end of leftmost match */
-  _IO_FILE *where;                  /* Where to output -- stdout or stderr */
+  FILE *where;                      /* Where to output -- stdout or stderr */
 
   typedef struct
   { char* find;          /* Pattern to find */

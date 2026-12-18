@@ -16,10 +16,12 @@ module FLAGS
   character :: GM = '"'   !  }   }   "
   character :: Hash = '#' !  #   =   #
   character :: Plus = '&' !  &   +   $
-  character(len=5) :: Encodings
-  equivalence ( encodings(1:1),at ), ( encodings(2:2),dev), &
-    &         ( encodings(3:3),gm ), ( encodings(4:4),hash ), &
-    &         ( encodings(5:5),plus )
+  ! Naming this alias Encodings like BCD_TO_ASCII_M's parameter crashes
+  ! gfortran 16 when another module imports LEXER.
+  character(len=5) :: FlagEncodings
+  equivalence ( FlagEncodings(1:1),at ), ( FlagEncodings(2:2),dev), &
+    &         ( FlagEncodings(3:3),gm ), ( FlagEncodings(4:4),hash ), &
+    &         ( FlagEncodings(5:5),plus )
 
   character(len=6) :: Traces ! Trace triggers
 

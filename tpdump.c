@@ -85,7 +85,7 @@ void usage ( char* argv[] )
   printf ( "Copyright (c) Van Snyder 2011.  2011-03-20 version.\n");
 }
 
-main ( int argc, char* argv[] )
+int main ( int argc, char* argv[] )
 { FILE* fi;
   char* ap;             /* arg pointer */
   int all;              /* "print all of a record, even blank lines" */
