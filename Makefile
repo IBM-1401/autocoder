@@ -51,7 +51,7 @@ SRCS = autocoder.f90 bcd_to_ascii_m.f90 Bootstrap_m.f90 error_m.f90 flags.f90 \
        ansi.c to_e11.f90 to_simh.f90 to_simh_direct.f90 to_simh.c tapedump.f90 \
        tpdump.c hl.c \
        MA OVLAY TOVLY \
-       00README Makefile
+       README.md Makefile
 
 .SUFFIXES:
 .SUFFIXES: .f90 .$O
