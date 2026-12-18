@@ -23,10 +23,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-int main ( argc, argv )
-  int argc;
-  char **argv;
-{ 
+int main ( int argc, char **argv )
+{
   char line[168];
   unsigned int i, n1, n2;
   unsigned char k;

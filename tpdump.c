@@ -48,7 +48,6 @@ size_t read_len ( FILE* fi )
 /* Read a little-endian four-byte number */
 { unsigned char c;      /* A Character from the file */
   size_t i;
-  size_t lc;            /* The character, as a long int */
   size_t n;             /* the number */
   if ( fread ( &c, 1, 1, fi ) == 0 )
     return (0);
@@ -115,6 +114,7 @@ int main ( int argc, char* argv[] )
   }
 
   all = 0;
+  Autocoder = 0;
   bcd_to_ascii = bcd_to_ascii_a;
   blank = ' ';
   dowm = 0;
@@ -174,20 +174,20 @@ int main ( int argc, char* argv[] )
       for ( nb=1, i=np; i>0; i/=10, nb++ ) pr[np-nb] = '0' + ( i%10 );
     printf ( "       %s\n", pr );
     nr = 0;
-    while ( recsiz = read_len ( fi ) )
+    while ( ( recsiz = read_len ( fi ) ) != 0 )
     { nb = 1;
       nr++;
       i = recsiz;
       while ( i )
       { for ( np=0; np<=recl; pr[np]=blank,wm[np++]=' ') ; /* Clear buffers */
         for ( np=0; i>0 && np<recl; np++ )
-        { if ( fread ( &pr[np], 1, 1, fi ) <= 0 )
+        { if ( fread ( &pr[np], 1, 1, fi ) != 1 )
           { printf ( "Error reading %s\n", argv[cl] );
             return(3);
           }
           i--;
-          pr[np] = bcd_to_ascii[pr[np]];
-          if ( nb == 1 & np == 0 ) ch1 = pr[0];
+          pr[np] = bcd_to_ascii[(unsigned char)pr[np]];
+          if ( nb == 1 && np == 0 ) ch1 = pr[0];
           if ( dowm )
             if ( pr[np] == bcd_to_ascii[BCD_WM] ) wm[np--] = '1';
         }
@@ -195,7 +195,7 @@ int main ( int argc, char* argv[] )
         if ( ( j >= 0 ) || ( nb == 1 ) || all || ( i == 0 ) )
         { printf ( "%5d: ", nb );
           shift = 0;
-          if ( Autocoder & past_boot > 0 )
+          if ( Autocoder && past_boot > 0 )
           { for ( j=1; j++<=19; printf ( " " ) ) ;
             shift = 19;
           }
@@ -207,7 +207,7 @@ int main ( int argc, char* argv[] )
           }
           printf ( "\n" );
           if ( dowm )
-          { if ( Autocoder & past_boot > 0 ) for ( j=1; j++<=19; printf ( " " ) ) ;
+          { if ( Autocoder && past_boot > 0 ) for ( j=1; j++<=19; printf ( " " ) ) ;
             for ( ; np >= 0 && wm[np] == ' '; np-- );
             wm[++np] = '\0';
             printf ( "       %s\n", wm );
@@ -216,11 +216,14 @@ int main ( int argc, char* argv[] )
         nb += recl;
       }
       if ( ch1 == 'B' || nr >= 2 ) past_boot = 1;
-      if ( (recsiz & 1) && even ) fread ( pr, 1, 1, fi );
+      if ( (recsiz & 1) && even && fread ( pr, 1, 1, fi ) != 1 )
+      { printf ( "Error reading %s\n", argv[cl] );
+        return(3);
+      }
       recsiz2 = read_len ( fi );
       if ( recsiz2 != recsiz )
-      { printf("Unequal starting and ending record sizes: %d != %d\n",
-          recsiz, recsiz2);
+      { printf("Unequal starting and ending record sizes: %lu != %lu\n",
+          (unsigned long)recsiz, (unsigned long)recsiz2);
         return(4);
       }
     }
